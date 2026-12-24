@@ -453,7 +453,7 @@ int mmc_send_stop_transmission(struct mmc *mmc, bool write)
 }
 
 static int mmc_read_blocks(struct mmc *mmc, void *dst, lbaint_t start,
-			   lbaint_t blkcnt)
+			   ulong blkcnt)
 {
 	struct mmc_cmd cmd;
 	struct mmc_data data;
@@ -520,7 +520,7 @@ ulong mmc_bread(struct blk_desc *block_dev, lbaint_t start, lbaint_t blkcnt,
 #endif
 	int dev_num = block_dev->devnum;
 	int err;
-	lbaint_t cur, blocks_todo = blkcnt;
+	ulong cur, blocks_todo = blkcnt;
 	uint b_max;
 
 	if (blkcnt == 0)
